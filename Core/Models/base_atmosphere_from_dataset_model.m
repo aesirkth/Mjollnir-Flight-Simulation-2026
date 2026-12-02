@@ -14,7 +14,7 @@ function rocket = base_atmosphere_from_dataset_model(rocket, declare_dependencie
         
         rocket.position = [0;0;0];
         if ~isfield(rocket, "atmosphere"); rocket.atmosphere = struct(); end
-        rocket.atmosphere.dataset_path = replace(mfilename("fullpath"), 'Models\base_atmosphere_from_dataset_model', "Assets\2025111700-02185.csv");
+        rocket.atmosphere.dataset_path = replace(mfilename("fullpath"), 'Models\base_atmosphere_from_dataset_model', "Assets\2023122100-02527.csv");
     
     else
         
@@ -73,8 +73,8 @@ function rocket = base_atmosphere_from_dataset_model(rocket, declare_dependencie
         rocket.atmosphere.temperature    = temperature    (rocket.position(3));
         rocket.atmosphere.density        = density        (rocket.position(3));
         rocket.atmosphere.speed_of_sound = speed_of_sound (rocket.position(3));
-        %rocket.atmosphere.wind_velocity  = wind_velocity  (rocket.position(3));
-        rocket.atmosphere.wind_velocity  = [0; 0; 0];
+        rocket.atmosphere.wind_velocity  = wind_velocity  (rocket.position(3));
+        %rocket.atmosphere.wind_velocity  = [0; 0; 0];
     
     
     end
