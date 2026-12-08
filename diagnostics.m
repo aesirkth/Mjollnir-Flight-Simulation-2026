@@ -6,7 +6,7 @@ results = initial_values_config_simulated.rocket_results;
 t = reshape(results.t, 1, []);
 
 figure
-tiledlayout(3, 2);
+tiledlayout(2, 4);
 
 % Altitude
 position_z = reshape(results.position(3, :), 1, []);
@@ -14,6 +14,41 @@ position_z = reshape(results.position(3, :), 1, []);
 nexttile
 plot(t, position_z)
 title("Altitude")
+
+% Position
+position_x = reshape(results.position(1, :), 1, []);
+position_y = reshape(results.position(2, :), 1, []);
+
+nexttile
+plot(position_x, position_y)
+title("Position")
+xlabel("x")
+ylabel("y")
+
+% Wind direction
+wind_x = results.atmosphere.wind_velocity(1, :);
+wind_y = results.atmosphere.wind_velocity(2, :);
+wind_speed = hypot(wind_x, wind_y);
+valid_wind = isfinite(wind_speed) & wind_speed > 0;
+
+mean_x = mean(wind_x(valid_wind) ./ wind_speed(valid_wind));
+mean_y = mean(wind_y(valid_wind) ./ wind_speed(valid_wind));
+mean_length = hypot(mean_x, mean_y);
+
+nexttile
+quiver(0, 0, mean_x / mean_length, mean_y / mean_length, 0, 'LineWidth', 2)
+
+axis equal
+axis([-1.1 1.1 -1.1 1.1])
+xlabel("x")
+ylabel("y")
+title("Average wind direction")
+
+% Wind speed
+nexttile
+plot(wind_speed, position_z)
+xlabel("height [m]")
+title("Wind speed [m/s]")
 
 % Rotation rate
 rotation_rate_x = reshape(results.rotation_rate(1, :), 1, []);
@@ -49,10 +84,3 @@ thrust = vecnorm(results.engine.forces.thrust.vector, 2, 1);
 nexttile
 plot(t, thrust)
 title("Thrust")
-
-% Pressure_coefficient
-pressure_coefficient = results.aerodynamics.pressure_coefficient;
-
-nexttile
-plot(t, pressure_coefficient)
-title("Pressure coefficient")
