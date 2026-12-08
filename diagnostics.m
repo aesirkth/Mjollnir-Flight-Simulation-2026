@@ -51,16 +51,15 @@ xlabel("height [m]")
 title("Wind speed [m/s]")
 
 % Rotation rate
-rotation_rate_x = reshape(results.rotation_rate(1, :), 1, []);
-rotation_rate_y = reshape(results.rotation_rate(2, :), 1, []);
-rotation_rate_z = reshape(results.rotation_rate(3, :), 1, []);
+rotation_rate_rev_s = results.rotation_rate ./ (2*pi);
 
 nexttile
-plot(t, rotation_rate_x);
+plot(t, rotation_rate_rev_s(1, :));
 title("Rotation rate")
+ylabel("Rotation rate (rev/s)")
 hold on
-plot(t, rotation_rate_y);
-plot(t, rotation_rate_z);
+plot(t, rotation_rate_rev_s(2, :));
+plot(t, rotation_rate_rev_s(3, :));
 legend("x", "y", "z")
 hold off
 

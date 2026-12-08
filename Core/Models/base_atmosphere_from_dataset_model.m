@@ -14,7 +14,7 @@ function rocket = base_atmosphere_from_dataset_model(rocket, declare_dependencie
         
         rocket.position = [0;0;0];
         if ~isfield(rocket, "atmosphere"); rocket.atmosphere = struct(); end
-        rocket.atmosphere.dataset_path = replace(mfilename("fullpath"), 'Models\base_atmosphere_from_dataset_model', "Assets\2023122100-02527.csv");
+        rocket.atmosphere.dataset_path = replace(mfilename("fullpath"), 'Models\base_atmosphere_from_dataset_model', "Assets\nearest_20260405_1400_UTC.csv");
     
     else
         
